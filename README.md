@@ -1,17 +1,14 @@
-# kv-cache
+# KV cache compression
 
-Experiments with different KV cache strategies for open source LLMs, and how
-much each one changes the model's output compared to a full precision cache.
+How much attention history can a transformer compress before it starts losing information? This project compares cache strategies on the same token sequences and measures the change in next-token distributions relative to a full-precision cache.
 
-KV cache compression never makes a model better. It trades output quality for
-memory, context length and speed. So the question here is how much quality
-each method costs per byte saved. The main way we measure that is the KL
-divergence between the next token distribution of the baseline model (full
-fp16/bf16 cache) and the same model running with a modified cache, on exactly
-the same tokens.
+[Research paper](docs/paper/main.pdf) · [Recorded results](results/) · [Experiment scripts](scripts/) · [Tests](tests/)
 
-There are two goals: learn how these methods actually behave, and write it up
-as a paper.
+## Read one experiment
+
+The [Qwen2.5-7B-Instruct retrieval run](results/needle_Qwen2.5-7B-Instruct_1795635391.json) compares simulated INT4 quantization with and without centering. In this single-needle test, retrieval rose from 0 of 120 trials to 120 of 120 with centering enabled. The experiment compresses the prefill cache. It does not measure end-to-end inference speed.
+
+For a different view of quality, compare the KL divergence of the compressed and baseline next-token distributions. Use the storage and latency experiments to evaluate memory savings and restore costs separately.
 
 ## What is covered
 
