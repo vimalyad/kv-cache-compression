@@ -50,3 +50,5 @@ results/             raw numbers (json/csv) from runs
 uv sync
 uv run python -m kvlab.eval.kl --model Qwen/Qwen2.5-0.5B --method int8
 ```
+
+[Packed payload benchmark](docs/packed-cache.md) measures the actual bytes of a 32,768-token synthetic cache including quantization metadata and checks the decoded tensors.
